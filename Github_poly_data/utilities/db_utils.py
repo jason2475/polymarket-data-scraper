@@ -33,22 +33,16 @@ class DatabasePool:
         logging.info("Closed all database connections")
 
 # Old database
-# DB_CONFIG = {
-#     "dbname": "pgvectordb",
-#     "user": "admin",
-#     "password": "xsf77$axsjlz0",
-#     "host": "128.97.86.114",
-#     "port": "30882",
-# }
-
-# new database
+# 
 DB_CONFIG = {
-    "dbname": "pgvector",
-    "user": "postgres",
-    "password": "G1Amb10kDD2lW15C2wJB0Q==",
-    "host": "100.81.189.125",
-    "port": "4876",
+    "dbname": os.environ.get('DB_NAME', 'pgvector'),
+    "user": os.environ.get('DB_USER', 'postgres'),
+    "password": os.environ.get('DB_PASSWORD', None),
+    "host": os.environ.get('DB_HOST', None),
+    "port": os.environ.get('DB_PORT', None),
 }
+
+# Use environment variables for DB_CONFIG (see above)
 
 # Initialize the global database pool (shared across scripts)
 db_pool = DatabasePool(
